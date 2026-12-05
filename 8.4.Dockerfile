@@ -1,4 +1,4 @@
-FROM alpine:3.24 as locales
+FROM alpine:3.25 as locales
 
 RUN apk -U --no-cache add \
     build-base \
@@ -18,7 +18,7 @@ RUN curl https://gitlab.com/rilian-la-te/musl-locales/-/archive/master/musl-loca
     && unzip musl-locales-master.zip && cd musl-locales-master \
     && cmake -DLOCALE_PROFILE=OFF -D CMAKE_INSTALL_PREFIX:PATH=/usr . && make && make install
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL maintainer="docker@stefan-van-essen.nl"
 
